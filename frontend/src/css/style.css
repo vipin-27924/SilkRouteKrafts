@@ -1,0 +1,594 @@
+/* Reset & Base Styles */
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Critical for full-width elements to prevent horizontal scrolling */
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+/* Ensure this is at the VERY TOP of style.css */
+
+:root {
+    --primary-pink: #fceceb; /* Soft pink background */
+    --text-color: #333;
+    --accent-color: #d63384; /* Darker pink for highlights */
+    --overlay-bg: rgba(29, 39, 78, 0.9); /* Dark Blue overlay */
+}
+
+body {
+    background-color: #fff;
+    overflow-x: hidden;
+}
+
+/* Header */
+header {
+    background-color: var(--primary-pink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: box-shadow 0.3s ease;
+}
+
+header.scrolled {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.logo h1 {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.main-nav {
+    display: flex;
+    gap: 25px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+}
+
+.main-nav a:hover {
+    color: var(--accent-color);
+}
+
+.header-icons {
+    display: flex;
+    gap: 20px;
+    color: var(--accent-color);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+/* Category Section */
+.category-scroll {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 30px 20px;
+    overflow-x: auto; /* Allows scroll on mobile */
+    background: #fff;
+}
+
+.cat-item {
+    text-align: center;
+    cursor: pointer;
+    min-width: 100px;
+}
+
+.circle-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 10px;
+    border: 2px solid transparent;
+    transition: border 0.3s;
+}
+
+.cat-item:hover .circle-img {
+    border: 2px solid var(--accent-color);
+}
+
+.circle-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cat-item p {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #444;
+}
+
+/* Hero Section */
+.hero-collage {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+    height: 600px;
+    position: relative;
+    width: 100%;
+}
+.hero-collage :hover{
+    cursor: pointer;
+}
+
+.hero-collage .col {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.hero-collage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 3.5s ease;
+}
+
+.hero-collage .col:hover img {
+    transform: scale(1.05);
+}
+
+/* Overlay Strip */
+.hero-overlay {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    width: 100%;
+    background-color: var(--overlay-bg);
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.hero-overlay h2 {
+    font-weight: 400;
+    letter-spacing: 2px;
+    font-size: 1.5rem;
+}
+
+/* WhatsApp Float */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25D366;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 2000;
+    transition: transform 0.3s;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+/* Handcrafted Section Styles */
+.handcrafted-section {
+    padding: 60px 40px;
+    background-color: #fff;
+    text-align: center;
+}
+
+.section-heading {
+    font-size: 2.0rem;
+    letter-spacing: 2px;
+    color: var(--text-color);
+    margin-bottom: 40px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.craft-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 Equal Columns */
+    gap: 25px;
+    width: 100%;
+}
+
+.craft-card {
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.craft-card:hover {
+    transform: translateY(-5px); /* Subtle lift effect */
+}
+
+.img-wrapper {
+    width: 100%;
+    border-radius: 15px; /* Matches the rounded corners in your image */
+    overflow: hidden;
+    margin-bottom: 15px;
+    aspect-ratio: 3/4; /* Forces a consistent vertical rectangle shape */
+}
+
+.img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.craft-card:hover .img-wrapper img {
+    transform: scale(1.05); /* Zoom effect on hover */
+}
+
+.craft-card h3 {
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    color: #1a1a1a;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Mobile Responsiveness for this section */
+@media (max-width: 768px) {
+    .craft-grid {
+        grid-template-columns: 1fr; /* Stack vertically on mobile */
+        padding: 0 20px;
+    }
+    
+    .section-heading {
+        font-size: 1rem;
+    }
+}/* Artisan Section Styles */
+.artisan-section {
+    padding: 60px 0;
+    background-color: #fff;
+    text-align: center;
+}
+
+.artisan-content {
+    max-width: 800px;
+    margin: 0 auto 40px; /* Centers text and pushes video down */
+    padding: 0 20px;
+}
+
+.artisan-content h2 {
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.artisan-content p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #555;
+    font-weight: 400;
+}
+
+/* Video Player Styling - FULL WIDTH VERSION */
+.video-container {
+    width: 100%;       /* Forces it to touch both edges */
+    max-width: none;   /* Removes the 1200px limit */
+    margin: 0;         /* Removes centering margins */
+    display: block;
+    overflow: hidden;  /* Prevents scrollbars if video overflows slightly */
+}
+
+.video-container video {
+    width: 100%;
+    height: auto;      /* Keeps the aspect ratio correct */
+    display: block;    /* Removes annoying white space under video */
+    max-height: 80vh;  /* Optional: Prevents it from being too tall on huge monitors */
+    object-fit: cover; /* Ensures it fills the space nicely */
+}
+
+/* Mobile Tweak */
+@media (max-width: 768px) {
+    .artisan-content h2 {
+        font-size: 1.1rem;
+    }
+    
+    .artisan-content p {
+        font-size: 0.8rem;
+    }
+}
+/* Top Picks Section */
+.top-picks-section {
+    padding: 60px 40px;
+    background-color: #fff;
+    text-align: center;
+}
+
+.picks-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.pick-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Image Area */
+.pick-img-wrapper {
+    position: relative; /* Needed for the Sale Badge */
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    aspect-ratio: 1/1; /* Keeps images perfectly square */
+}
+
+.pick-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.pick-card:hover .pick-img-wrapper img {
+    transform: scale(1.05);
+}
+
+/* Sale Badge */
+.sale-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #d63384; /* Hot Pink */
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 4px;
+    z-index: 2;
+}
+
+/* Card Text Details */
+.pick-details h3 {
+    font-size: 0.9rem;
+    color: #444;
+    font-weight: 500;
+    margin-bottom: 8px;
+    min-height: 40px; /* Aligns buttons even if titles are different lengths */
+}
+
+.pick-details .price {
+    font-size: 0.9rem;
+    color: #1a1a1a;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.pick-details .price .discount {
+    color: #d63384;
+}
+
+.pick-details .price .original {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 0.8rem;
+    margin-left: 5px;
+}
+
+/* Ratings */
+.rating {
+    color: #DAA520; /* Golden color for stars */
+    font-size: 0.8rem;
+    margin-bottom: 15px;
+}
+
+.rating span {
+    color: #999;
+    font-size: 0.7rem;
+    margin-left: 5px;
+}
+
+/* Add to Cart Button */
+.add-btn {
+    background-color: #1D274E; /* Dark Blue */
+    color: white;
+    border: none;
+    padding: 12px 0;
+    width: 100%;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.add-btn:hover {
+    background-color: #2c3a6e;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .picks-grid {
+        grid-template-columns: 1fr; /* Stack vertically on phones */
+    }
+}/* Infinite Scrolling Ticker */
+.scrolling-ticker {
+    width: 100%;
+    background-color: #fceceb; /* The soft pink theme color */
+    color: #d63384; /* Hot pink text */
+    overflow: hidden; /* Hides the text when it moves off screen */
+    padding: 15px 0;
+    border-top: 1px solid #eec0c0;
+    border-bottom: 1px solid #eec0c0;
+    white-space: nowrap; /* Forces text to stay on one line */
+    position: relative;
+}
+
+.ticker-track {
+    display: inline-block;
+    animation: scroll-left 20s linear infinite; /* The moving magic */
+}
+
+.ticker-item {
+    display: inline-block;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding-right: 50px; /* Space between the repeated phrases */
+}
+
+/* Keyframes for the animation */
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); /* Moves exactly half way, then snaps back seamlessly */
+    }
+}
+
+/* Mobile Tweak: Speed it up slightly on small screens */
+@media (max-width: 768px) {
+    .ticker-item {
+        font-size: 0.8rem;
+    }
+}/* Shop The Look Section */
+.shop-look-section {
+    padding: 60px 20px;
+    background-color: #fff; /* Ensures clean separation */
+    text-align: center;
+}
+
+.look-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center; /* Vertically centers the arrows and content */
+    justify-content: center;
+    gap: 40px;
+    position: relative;
+}
+
+/* Navigation Arrows */
+.nav-arrow {
+    background: #fff;
+    border: 1px solid #ddd;
+    color: #333;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    flex-shrink: 0; /* Prevents arrows from getting squished */
+}
+
+.nav-arrow:hover {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+/* Left Lifestyle Image */
+.look-visual {
+    flex: 1; /* Takes up available space */
+    max-width: 450px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.look-visual img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Right Product Card */
+.look-product-card {
+    flex: 0 0 300px; /* Fixed width for the product card */
+    text-align: center;
+}
+
+.look-prod-img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    margin-bottom: 20px;
+}
+
+.look-prod-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.look-details h3 {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* Specific Buttons for this section */
+.look-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.view-btn {
+    background-color: #1D274E;
+    color: white;
+    border: none;
+    padding: 12px 0;
+    width: 100%;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.view-btn:hover {
+    background-color: #2c3a6e;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .look-container {
+        flex-direction: column; /* Stack vertically on mobile */
+        gap: 20px;
+    }
+
+    .nav-arrow {
+        display: none; /* Hide arrows on mobile to save space */
+    }
+
+    .look-visual {
+        max-width: 100%;
+    }
+}
